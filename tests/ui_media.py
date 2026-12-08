@@ -1,4 +1,4 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT): icons, screenshots, photo album, objects, media, ink, triggers, motion paths, equations.
+# Run inside Presentations (BPSS_TEST_SCRIPT): icons, screenshots, photo album, objects, media, ink, triggers, motion paths, equations.
 import os
 import sys
 import tempfile
@@ -105,7 +105,7 @@ try:
     pump(0.2)
     c = win.canvas
     import shutil, struct, wave, zlib
-    import folio_deliver.media_ui as MU
+    import bpss_slides.media_ui as MU
     tmp = tempfile.mkdtemp()
 
     def png(w, h, rgb=b"\x30\x90\xd0"):
@@ -152,7 +152,7 @@ try:
     w2.destroy()
     pump(0.2)
     # an embedded workbook
-    import folio_deliver.charts_model as CM
+    import bpss_slides.charts_model as CM
     xlsx = os.path.join(tmp, "Budget.xlsx")
     with open(xlsx, "wb") as fh:
         fh.write(CM.workbook({"rows": ["a", "b"], "cols": ["x"], "values": [[1], [2]]}))
@@ -192,7 +192,7 @@ try:
     check(win.save_to(tsave), "save with media")
     names = zipfile.ZipFile(tsave).namelist()
     check(any(n.startswith("ppt/media/media") for n in names) and any(n.startswith("ppt/embeddings/") for n in names), "media and embedding saved")
-    from folio_deliver.core import Presentation
+    from bpss_slides.core import Presentation
     q = Presentation.open(tsave)
     check(q.media_info(1, aid) is not None, "reopen keeps the audio")
     # playing in the show
@@ -263,7 +263,7 @@ try:
     fx = d.animations(2)
     pe = [e for e in fx if e["class"] == "path"]
     check(pe and pe[0]["motion"].startswith("M 0 0"), "a motion path effect")
-    from folio_deliver.anim import Player
+    from bpss_slides.anim import Player
     pl = Player(d, 2)
     stt = pl.state(len(pl.groups))
     check(abs(stt[a][2] - 0.25 * d.size()[1]) < 1.0, "the path moves the shape down a quarter of the slide")
@@ -291,7 +291,7 @@ try:
     s = c.shape(eid)
     check(s is not None and s["geom"] == "equation", "Insert Equation")
     shot("71_equation")
-    import folio_deliver.eq_ui as EQ
+    import bpss_slides.eq_ui as EQ
     EQ.equation_dialog = lambda w, t="": "a^2+b^2=c^2"
     win.run("edit-equation")
     xml = d.equation(2, eid)

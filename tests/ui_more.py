@@ -1,4 +1,4 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT): drives the window as a user would and checks the results.
+# Run inside Presentations (BPSS_TEST_SCRIPT): drives the window as a user would and checks the results.
 import os
 import sys
 import tempfile
@@ -135,7 +135,7 @@ try:
     key("Escape")
     shot("11_table")
     # header and footer
-    d.set_header_footer([0, 1], "", True, "Folio", True)
+    d.set_header_footer([0, 1], "", True, "Footer", True)
     win.changed(all_slides=True)
     check(d.header_footer(1)[2] and not d.header_footer(0)[2], "slide numbers, not on the title slide")
     # transitions
@@ -175,7 +175,7 @@ try:
     win.run("theme:Volunteer")
     cols, major, minor = d.theme_info()
     check(dict(cols)["accent1"] == 0xFF8200 and minor == "Arial", "Volunteer theme")
-    win.run("theme-fonts:Office")
+    win.run("theme-fonts:Standard")
     check(d.theme_info()[2] == "Calibri", "theme fonts")
     Gtk.Dialog.run = lambda self: 2
     Gtk.MessageDialog.run = lambda self: 2
@@ -186,7 +186,7 @@ try:
     check(d.size() == (960.0, 540.0), "undo slide size")
     path = os.path.join(tempfile.mkdtemp(), "more.pptx")
     check(win.save_to(path), "save")
-    from folio_deliver.core import Presentation
+    from bpss_slides.core import Presentation
     q = Presentation.open(path)
     check(q.table_size(1, tid) == (3, 5) and q.transition(1)[0] == "push", "reopen keeps the table and transitions")
     print("saved", path)
@@ -219,7 +219,7 @@ try:
     pump(0.2)
     check(win.backstage.current == "share", "the Share page")
     win.backstage.close()
-    from folio_deliver.window import table_from_text
+    from bpss_slides.window import table_from_text
     check(table_from_text("just text") is None and table_from_text("a\tb") == [["a", "b"]], "plain text stays text")
 
     # Export > Package into a Folder (P4-02): the deck and what it links to, in one folder
@@ -234,7 +234,7 @@ try:
     win.dialogs.info = lambda *a, **k: None
     out = win.package_into(pdir)
     check(out and os.path.isfile(out), "Package into a Folder writes the presentation")
-    from folio_deliver import packfolder
+    from bpss_slides import packfolder
     check(os.path.isfile(os.path.join(os.path.dirname(out), packfolder.LINKS_DIR, "Handout.txt")),
           "and the file it links to goes with it")
     tgts = [t for _p, _r, t in packfolder.externals(out)]

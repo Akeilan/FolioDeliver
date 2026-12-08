@@ -2,7 +2,7 @@
 
 use crate::edit::{fragment, next_shape_id, rel_path};
 use crate::model::{path, Deck, RT};
-use folio_core::package::Package;
+use bpss_core::package::Package;
 
 const CT: &str = "[Content_Types].xml";
 const REL_MEDIA: &str = "http://schemas.microsoft.com/office/2007/relationships/media";
@@ -102,7 +102,7 @@ impl Deck {
         let (kind, f) = if let Some(f) = d.child(nv, "a:videoFile") { ("video", f) } else { ("audio", d.child(nv, "a:audioFile")?) };
         // the embedded copy first (p14:media), else the link
         let mut rid = d.attr(f, "r:link").unwrap_or("").to_string();
-        fn find_media(d: &folio_core::xml::XmlDoc, n: folio_core::xml::NodeId) -> Option<String> {
+        fn find_media(d: &bpss_core::xml::XmlDoc, n: bpss_core::xml::NodeId) -> Option<String> {
             for c in d.elements(n) {
                 if d.name(c) == "p14:media" {
                     return d.attr(c, "r:embed").map(|s| s.to_string());
@@ -164,7 +164,7 @@ impl Deck {
         let d = self.pkg.xml(&slide).ok()?;
         let gd = path(d, n, &["a:graphic", "a:graphicData"])?;
         let ole = {
-            fn find(d: &folio_core::xml::XmlDoc, n: folio_core::xml::NodeId) -> Option<folio_core::xml::NodeId> {
+            fn find(d: &bpss_core::xml::XmlDoc, n: bpss_core::xml::NodeId) -> Option<bpss_core::xml::NodeId> {
                 for c in d.elements(n) {
                     if d.name(c) == "p:oleObj" {
                         return Some(c);
@@ -190,7 +190,7 @@ impl Deck {
 
 fn esc(s: &str) -> String {
     let mut o = String::new();
-    folio_core::xml::escape_text(s, &mut o);
+    bpss_core::xml::escape_text(s, &mut o);
     o.replace('"', "&quot;")
 }
 
@@ -222,7 +222,7 @@ impl Deck {
         let slide = self.slide_part(i).ok()?;
         let n = self.find_shape(&slide, id)?;
         let d = self.pkg.xml(&slide).ok()?;
-        fn find(d: &folio_core::xml::XmlDoc, n: folio_core::xml::NodeId) -> Option<folio_core::xml::NodeId> {
+        fn find(d: &bpss_core::xml::XmlDoc, n: bpss_core::xml::NodeId) -> Option<bpss_core::xml::NodeId> {
             for c in d.elements(n) {
                 if d.name(c) == "m:oMath" {
                     return Some(c);

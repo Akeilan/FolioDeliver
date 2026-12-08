@@ -1,4 +1,4 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT): drives the window as a user would and checks the results.
+# Run inside Presentations (BPSS_TEST_SCRIPT): drives the window as a user would and checks the results.
 import os
 import sys
 import tempfile
@@ -127,7 +127,7 @@ try:
     key("Return", ctrl=True)
     check(win.canvas.edit is not None and win.canvas.shape(win.canvas.edit.id)["ph"] == "subTitle",
           "Ctrl+Enter goes to the next placeholder")
-    typ("Folio Deliver")
+    typ("Presentations")
     key("Escape")
     key("Escape")
     # Ctrl+M: new slide with Title and Content
@@ -262,13 +262,13 @@ try:
     # save and reopen
     path = os.path.join(tempfile.mkdtemp(), "ui.pptx")
     check(win.save_to(path), "save")
-    from folio_deliver.core import Presentation
+    from bpss_slides.core import Presentation
     q = Presentation.open(path)
     check(q.slide_count() == 2 and q.notes(1) == "Talk about revenue", "reopen keeps slides and notes")
     # PDF export and print-to-pdf
     q.export_pdf(path.replace(".pptx", ".pdf"))
     check(os.path.getsize(path.replace(".pptx", ".pdf")) > 2000, "PDF export")
-    from folio_deliver.print_ui import PrintJob
+    from bpss_slides.print_ui import PrintJob
     job = PrintJob(win)
     job.layout = "h3"
     job.to_pdf(path.replace(".pptx", "-handout.pdf"))

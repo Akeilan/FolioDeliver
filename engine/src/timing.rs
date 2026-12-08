@@ -1,10 +1,10 @@
 //! Animations: the slide's main sequence (p:timing) read as a list of effects and written back.
-//! Effects Deliver doesn't change keep their XML as it was; new or changed ones are written in
+//! Effects the app doesn't change keep their XML as it was; new or changed ones are written in
 //! PowerPoint's form for their preset.
 
 use crate::edit::fragment;
 use crate::model::{emu, path, Deck};
-use folio_core::xml::{NodeId, XmlDoc};
+use bpss_core::xml::{NodeId, XmlDoc};
 
 #[derive(Clone, Debug)]
 pub struct Effect {

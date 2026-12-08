@@ -1,4 +1,4 @@
-//! Folio Show's presentation engine.
+//! Presentations's presentation engine.
 pub mod color;
 pub mod model;
 pub mod scene;

@@ -1,4 +1,4 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT): drives the window as a user would and checks the results.
+# Run inside Presentations (BPSS_TEST_SCRIPT): drives the window as a user would and checks the results.
 import os
 import sys
 import tempfile
@@ -141,7 +141,7 @@ try:
     shot("21_anim_tab")
     win.run("anim-pane")
     # the show: shapes appear click by click
-    from folio_deliver.anim import Player
+    from bpss_slides.anim import Player
     pl = Player(d, 1)
     check([len(g) for g in pl.groups] == [1, 2, 1] and pl.clicks() == 3, "three click groups: %s" % [len(g) for g in pl.groups])
     s0 = pl.state(0)
@@ -167,7 +167,7 @@ try:
     pump(0.3)
     path = os.path.join(tempfile.mkdtemp(), "anim.pptx")
     check(win.save_to(path), "save")
-    from folio_deliver.core import Presentation
+    from bpss_slides.core import Presentation
     q = Presentation.open(path)
     check([e["name"] for e in q.animations(1)] == ["Fade", "Fly In", "Zoom", "Spin"], "reopen keeps the effects")
     win.run("anim:none")

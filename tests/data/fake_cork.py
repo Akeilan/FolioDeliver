@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stands in for Folio Cork in the apps' diagram tests (K3-08): "saves" the diagram it was
+"""Stands in for the diagram app (Cork, discontinued) in the apps' diagram tests (K3-08): "saves" the diagram it was
 given as a wider picture, keeping the drawing chunk, then exits."""
 import struct
 import sys

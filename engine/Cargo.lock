@@ -57,6 +57,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 
 [[package]]
+name = "bpss_core"
+version = "0.1.0"
+dependencies = [
+ "cairo-rs",
+ "chrono",
+ "fontdb",
+ "freetype-rs",
+ "geo",
+ "image",
+ "quick-xml",
+ "regex",
+ "rustybuzz",
+ "unicode-linebreak",
+ "unicode-segmentation",
+ "zip",
+]
+
+[[package]]
 name = "bumpalo"
 version = "3.20.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -184,19 +202,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 
 [[package]]
-name = "deliver_core"
-version = "0.1.0"
-dependencies = [
- "cairo-rs",
- "chrono",
- "folio_core",
- "freetype-rs",
- "pyo3",
- "unicode-linebreak",
- "unicode-segmentation",
-]
-
-[[package]]
 name = "derive_arbitrary"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -261,24 +266,6 @@ name = "float_next_after"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8bf7cc16383c4b8d58b9905a8509f02926ce3058053c056376248d958c9df1e8"
-
-[[package]]
-name = "folio_core"
-version = "0.1.0"
-dependencies = [
- "cairo-rs",
- "chrono",
- "fontdb",
- "freetype-rs",
- "geo",
- "image",
- "quick-xml",
- "regex",
- "rustybuzz",
- "unicode-linebreak",
- "unicode-segmentation",
- "zip",
-]
 
 [[package]]
 name = "fontconfig-parser"
@@ -983,6 +970,19 @@ name = "slab"
 version = "0.4.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
+
+[[package]]
+name = "slides_core"
+version = "0.1.0"
+dependencies = [
+ "bpss_core",
+ "cairo-rs",
+ "chrono",
+ "freetype-rs",
+ "pyo3",
+ "unicode-linebreak",
+ "unicode-segmentation",
+]
 
 [[package]]
 name = "slotmap"

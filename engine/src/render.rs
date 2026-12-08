@@ -5,10 +5,10 @@ use crate::color::{Rgba, Scheme};
 use crate::model::{emu, path, Deck, EMU_PT};
 use crate::scene::{self, Context, Ph};
 use crate::text::{self, Env, Layout, Para, Seg};
-use folio_core::fonts::{Font, FontCache};
-use folio_core::package::Package;
-use folio_core::shapes::Shape;
-use folio_core::xml::{NodeId, XmlDoc};
+use bpss_core::fonts::{Font, FontCache};
+use bpss_core::package::Package;
+use bpss_core::shapes::Shape;
+use bpss_core::xml::{NodeId, XmlDoc};
 use std::collections::HashMap;
 use std::f64::consts::PI;
 use std::sync::Arc;
@@ -175,7 +175,7 @@ impl Painter {
         if let Some(p) = self.pics.get(part) {
             return p.clone();
         }
-        let s = pkg.raw(part).and_then(|b| folio_core::pictures::decode(b, self.max_px));
+        let s = pkg.raw(part).and_then(|b| bpss_core::pictures::decode(b, self.max_px));
         self.pics.insert(part.to_string(), s.clone());
         s
     }
@@ -488,8 +488,8 @@ impl Painter {
                     if let Some(target) = deck.pkg.rel_target(it.part, &rid).map(|t| Package::resolve(it.part, &t)) {
                         if let Some(b) = deck.pkg.raw(&target) {
                             let bytes = Arc::new(b.to_vec());
-                            let theme = folio_core::pictures::theme_array(&ctx.scheme.colors);
-                            folio_core::chart::draw(cr, &bytes, w, h, &theme, &ctx.minor);
+                            let theme = bpss_core::pictures::theme_array(&ctx.scheme.colors);
+                            bpss_core::chart::draw(cr, &bytes, w, h, &theme, &ctx.minor);
                         }
                     }
                     geom = "chart".into();
@@ -498,8 +498,8 @@ impl Painter {
                     if let Some(target) = deck.pkg.rel_target(it.part, &rid).map(|t| Package::resolve(it.part, &t)) {
                         if let Some(b) = deck.pkg.raw(&target) {
                             let bytes = Arc::new(b.to_vec());
-                            let theme = folio_core::pictures::theme_array(&ctx.scheme.colors);
-                            folio_core::chart::draw_ex(cr, &bytes, w, h, &theme, &ctx.minor);
+                            let theme = bpss_core::pictures::theme_array(&ctx.scheme.colors);
+                            bpss_core::chart::draw_ex(cr, &bytes, w, h, &theme, &ctx.minor);
                         }
                     }
                     geom = "chart".into();

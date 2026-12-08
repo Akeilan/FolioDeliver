@@ -5,8 +5,8 @@
 use crate::color::Rgba;
 use crate::model::path;
 use crate::scene::{BodyP, Bullet, ParaP, RunP, Spc};
-use folio_core::fonts::{Font, FontCache};
-use folio_core::xml::{NodeId, XmlDoc};
+use bpss_core::fonts::{Font, FontCache};
+use bpss_core::xml::{NodeId, XmlDoc};
 use std::sync::Arc;
 
 /// One run's text as laid out (a:r, a:fld, or a:br as "\n").

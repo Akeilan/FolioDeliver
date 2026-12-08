@@ -1,4 +1,4 @@
-//! The Python face of the engine: `deliver_core.Presentation`.
+//! The Python face of the engine: `slides_core.Presentation`.
 
 use crate::model::{Deck, EMU_PT};
 use crate::render::{Opts, Painter, ShapeInfo};
@@ -297,7 +297,7 @@ impl PyPresentation {
     /// Picture size in pixels from file bytes.
     #[staticmethod]
     fn picture_size(data: &[u8]) -> Option<(i32, i32)> {
-        folio_core::pictures::decode(data, 100000).map(|s| (s.width(), s.height()))
+        bpss_core::pictures::decode(data, 100000).map(|s| (s.width(), s.height()))
     }
 
     #[pyo3(signature = (i, boxes, label="Move"))]
@@ -1147,7 +1147,7 @@ impl PyPresentation {
 }
 
 #[pymodule]
-fn deliver_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+fn slides_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyPresentation>()?;
     Ok(())
 }

@@ -1,7 +1,7 @@
 //! DrawingML colours: scheme colours through the slide's colour map and the
 //! theme, preset and system colours, and the colour transforms.
 
-use folio_core::xml::{NodeId, XmlDoc};
+use bpss_core::xml::{NodeId, XmlDoc};
 use std::collections::HashMap;
 
 /// A colour as drawn: 0xRRGGBB and opacity 0..1.
@@ -69,7 +69,7 @@ impl Scheme {
 
     /// Read a p:clrMap (attributes bg1="lt1" ...).
     pub fn read_map(&mut self, dom: &XmlDoc, map: NodeId) {
-        if let folio_core::xml::Kind::Element { attrs, .. } = &dom.node(map).kind {
+        if let bpss_core::xml::Kind::Element { attrs, .. } = &dom.node(map).kind {
             for (k, v) in attrs {
                 if !k.contains(':') {
                     self.map.insert(k.clone(), v.clone());

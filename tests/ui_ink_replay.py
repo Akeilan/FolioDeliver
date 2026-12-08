@@ -1,4 +1,4 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT): P4-01 Ink Replay.
+# Run inside Presentations (BPSS_TEST_SCRIPT): P4-01 Ink Replay.
 import os
 import sys
 import tempfile

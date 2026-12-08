@@ -7,9 +7,9 @@ use std::collections::HashMap;
 use crate::edit::{fragment, next_shape_id, rel_path};
 use crate::model::{path, Deck, EMU_PT, RT};
 use crate::scene;
-use folio_core::package::Package;
-use folio_core::shapes::Shape;
-use folio_core::xml::NodeId;
+use bpss_core::package::Package;
+use bpss_core::shapes::Shape;
+use bpss_core::xml::NodeId;
 
 const CT: &str = "[Content_Types].xml";
 const CUSTOM: &str = "docProps/custom.xml";
@@ -208,9 +208,9 @@ impl Deck {
         let mut xml = String::from(r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">"#);
         for (k, (n, t, v)) in props.iter().enumerate() {
             let mut val = String::new();
-            folio_core::xml::escape_text(v, &mut val);
+            bpss_core::xml::escape_text(v, &mut val);
             xml.push_str(&format!(r#"<property fmtid="{{D5CDD505-2E9C-101B-9397-08002B2CF9AE}}" pid="{}" name="{}"><vt:{t}>{val}</vt:{t}></property>"#,
-                                  k + 2, folio_core::xml::attr_escaped(n)));
+                                  k + 2, bpss_core::xml::attr_escaped(n)));
         }
         xml.push_str("</Properties>");
         let had = self.pkg.has(CUSTOM);
@@ -269,7 +269,7 @@ impl Deck {
         let mut xml = String::from("<p:embeddedFontLst>");
         let mut k = 1;
         for (face, styles) in &fonts {
-            xml.push_str(&format!(r#"<p:embeddedFont><p:font typeface="{}"/>"#, folio_core::xml::attr_escaped(face)));
+            xml.push_str(&format!(r#"<p:embeddedFont><p:font typeface="{}"/>"#, bpss_core::xml::attr_escaped(face)));
             for (st, data) in styles {
                 let mut name = format!("ppt/fonts/font{k}.fntdata");
                 while self.pkg.has(&name) {

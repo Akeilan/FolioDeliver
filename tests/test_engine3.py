@@ -4,7 +4,7 @@ import sys
 import tempfile
 import zipfile
 
-import deliver_core as d
+import slides_core as d
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BLANK = os.path.join(HERE, "..", "share", "templates", "Blank.pptx")

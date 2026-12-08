@@ -3,8 +3,8 @@
 
 use crate::edit::{fragment, rel_path};
 use crate::model::{emu, path, Deck, RT};
-use folio_core::package::Package;
-use folio_core::xml::{NodeId, XmlDoc};
+use bpss_core::package::Package;
+use bpss_core::xml::{NodeId, XmlDoc};
 
 const CT: &str = "[Content_Types].xml";
 const CT_LAYOUT: &str = "application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml";
@@ -61,7 +61,7 @@ impl Deck {
                        else if p.contains("notesMaster") { "notesMaster" } else { "handoutMaster" };
             let name = if kind == "master" {
                 let n = self.pkg.xml(p).ok().and_then(|d| d.child(d.root, "p:cSld").and_then(|c| d.attr(c, "name")).map(|s| s.to_string())).unwrap_or_default();
-                if n.is_empty() { self.theme_of(p).and_then(|t| self.pkg.xml(&t).ok().and_then(|d| d.attr(d.root, "name").map(|s| s.to_string()))).unwrap_or_else(|| "Office Theme".into()) } else { n }
+                if n.is_empty() { self.theme_of(p).and_then(|t| self.pkg.xml(&t).ok().and_then(|d| d.attr(d.root, "name").map(|s| s.to_string()))).unwrap_or_else(|| "Basic".into()) } else { n }
             } else if kind == "layout" { self.layout_name(p) } else if kind == "notesMaster" { "Notes Master".into() } else { "Handout Master".into() };
             (k, p.clone(), kind.to_string(), name, uses.get(p).copied().unwrap_or(0))
         }).collect()
@@ -559,6 +559,6 @@ impl Deck {
 
 fn esc(s: &str) -> String {
     let mut o = String::new();
-    folio_core::xml::escape_text(s, &mut o);
+    bpss_core::xml::escape_text(s, &mut o);
     o.replace('"', "&quot;")
 }

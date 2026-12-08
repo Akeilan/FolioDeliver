@@ -1,5 +1,5 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT), started by rename_test.sh: the X3-09 rename — the app's
-# name everywhere it shows, and settings carried over from Folio Deliver's folder.
+# Run inside Presentations (BPSS_TEST_SCRIPT), started by rename_test.sh: the BPSS rename (0.14) — the
+# app's name everywhere it shows, and settings carried over from the old folder.
 import os
 import sys
 import time
@@ -25,19 +25,20 @@ def pump(t=0.3):
         time.sleep(0.003)
 
 
-from folio_deliver import APP_ID, APP_NAME  # noqa: E402
-from folio_deliver import app as A  # noqa: E402
+from bpss_slides import APP_ID, APP_NAME  # noqa: E402
+from bpss_slides import app as A  # noqa: E402
 
 pump()
-check(APP_NAME == "Folio Show", "the app is called Folio Show")
-check(APP_ID == "org.folio.Show", "its id is org.folio.Show")
-check("Folio Show" in (win.get_title() or ""), "window title: %s" % win.get_title())
-check("Deliver" not in (win.get_title() or ""), "no Deliver in the title")
-check(win.get_icon_name() == "folio-show", "window icon folio-show")
-check(A.CONFIG.endswith("/folio-show"), "settings folder folio-show")
+check(APP_NAME == "Presentations", "the app is called Presentations")
+check(APP_ID == "org.bpss.Slides", "its id is org.bpss.Slides")
+check("Presentations" in (win.get_title() or ""), "window title: %s" % win.get_title())
+OLDS = ("Deliver", "Fol" + "io", "Show ")
+check(not any(o in (win.get_title() or "") for o in OLDS), "no old name in the title")
+check(win.get_icon_name() == "bpss-slides", "window icon bpss-slides")
+check(A.CONFIG.endswith("/bpss-slides"), "settings folder bpss-slides")
 if os.environ.get("RENAME_EXPECT_AUTHOR"):
-    check(app.settings.get("author") == os.environ["RENAME_EXPECT_AUTHOR"], "settings came over from Folio Deliver")
-    check(os.path.isdir(A.OLD_CONFIG), "the old folder is left in place")
+    check(app.settings.get("author") == os.environ["RENAME_EXPECT_AUTHOR"], "settings came over from the old folder")
+    check(os.path.isdir(os.path.join(os.path.dirname(A.CONFIG), A.OLD_NAMES[0])), "the old folder is left in place")
     check(os.path.exists(os.path.join(A.CONFIG, "settings.json")), "the new folder has the settings")
 # the About box and the File view
 seen = {}
@@ -60,7 +61,7 @@ for w in Gtk.Window.list_toplevels():
     if isinstance(w, Gtk.AboutDialog):
         seen.setdefault("about", (w.get_program_name(), w.get_logo_icon_name()))
         w.destroy()
-check(seen.get("about", ("", ""))[0] == "Folio Show", "About: %s" % (seen.get("about"),))
+check(seen.get("about", ("", ""))[0] == "Presentations", "About: %s" % (seen.get("about"),))
 win.show_backstage()
 pump()
 texts = []
@@ -75,7 +76,7 @@ def walk(w):
 
 walk(win)
 win.backstage.close()
-check(not any("Deliver" in t for t in texts), "no 'Deliver' anywhere in the window and File view")
+check(not any(o in t for t in texts for o in ("Deliver", "Fol" + "io")), "no old name anywhere in the window and File view")
 print("UI FAILED: %d" % len(FAILS) if FAILS else "UI all passed")
 sys.stdout.flush()
 win.deck.modified = False

@@ -4,8 +4,8 @@
 
 use crate::model::{emu, path, Deck, CT_SLIDE, EMU_PT, RT};
 use crate::scene;
-use folio_core::package::Package;
-use folio_core::xml::{NodeId, XmlDoc};
+use bpss_core::package::Package;
+use bpss_core::xml::{NodeId, XmlDoc};
 
 const NS_DECL: &str = r#"xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main""#;
 const CT: &str = "[Content_Types].xml";
@@ -24,7 +24,7 @@ pub(crate) fn rel_path(from: &str, to: &str) -> String {
 }
 
 fn esc(s: &str) -> String {
-    folio_core::xml::attr_escaped(s)
+    bpss_core::xml::attr_escaped(s)
 }
 
 fn emu_s(pt: f64) -> String {
@@ -1165,7 +1165,7 @@ fn format_label(key: &str) -> String {
 
 fn esc_text(s: &str) -> String {
     let mut o = String::new();
-    folio_core::xml::escape_text(s, &mut o);
+    bpss_core::xml::escape_text(s, &mut o);
     o
 }
 
@@ -1504,7 +1504,7 @@ fn set_rpr(d: &mut XmlDoc, rpr: NodeId, key: &str, value: &str) {
         "clear" => {
             let keep: Vec<(String, String)> = ["lang", "altLang", "dirty", "err", "noProof"].iter()
                 .filter_map(|k| d.attr(rpr, k).map(|v| (k.to_string(), v.to_string()))).collect();
-            let attrs: Vec<String> = match &d.node(rpr).kind { folio_core::xml::Kind::Element { attrs, .. } => attrs.iter().map(|a| a.0.clone()).collect(), _ => Vec::new() };
+            let attrs: Vec<String> = match &d.node(rpr).kind { bpss_core::xml::Kind::Element { attrs, .. } => attrs.iter().map(|a| a.0.clone()).collect(), _ => Vec::new() };
             for a in attrs {
                 if !keep.iter().any(|(k, _)| *k == a) {
                     d.remove_attr(rpr, &a);

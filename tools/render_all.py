@@ -1,6 +1,6 @@
 """Render every slide of the given decks to PNGs (engine check): render_all.py out_dir deck..."""
 import os, sys, time
-import deliver_core as d
+import slides_core as d
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 for f in sys.argv[2:]:

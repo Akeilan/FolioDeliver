@@ -3,7 +3,7 @@
 
 use crate::edit::{fragment, next_shape_id, rel_path};
 use crate::model::{path, Deck};
-use folio_core::package::Package;
+use bpss_core::package::Package;
 
 const CT: &str = "[Content_Types].xml";
 const REL_CHART: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart";
@@ -77,7 +77,7 @@ impl Deck {
         if !self.pkg.has(part) {
             return Err("no such chart".into());
         }
-        folio_core::xml::XmlDoc::parse(xml.as_bytes()).map_err(|e| e.to_string())?;
+        bpss_core::xml::XmlDoc::parse(xml.as_bytes()).map_err(|e| e.to_string())?;
         self.begin("Chart", &[part.to_string()]);
         // keep the workbook relationship id the chart had
         let rid = self.pkg.rels(part).into_iter().find(|r| r.kind.ends_with("/package")).map(|r| r.id);
@@ -174,7 +174,7 @@ impl Deck {
         let data = out[0].clone();
         let drawing = self.pkg.xml(&data).ok().and_then(|dd| {
             let mut found = None;
-            fn walk(dd: &folio_core::xml::XmlDoc, n: folio_core::xml::NodeId, out: &mut Option<String>) {
+            fn walk(dd: &bpss_core::xml::XmlDoc, n: bpss_core::xml::NodeId, out: &mut Option<String>) {
                 for c in dd.elements(n) {
                     if dd.name(c).ends_with("dataModelExt") {
                         *out = dd.attr(c, "relId").map(|s| s.to_string());

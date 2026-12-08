@@ -1,6 +1,6 @@
-"""Engine tests: editing, undo and round-trip. Run with deliver_core on PYTHONPATH."""
+"""Engine tests: editing, undo and round-trip. Run with slides_core on PYTHONPATH."""
 import os, sys, tempfile, zipfile
-import deliver_core as d
+import slides_core as d
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BLANK = os.path.join(HERE, "..", "share", "templates", "Blank.pptx")
@@ -30,25 +30,25 @@ check(len(names) == 11 and "Title and Content" in names, "11 layouts")
 # title slide text
 sh = {s["ph"]: s for s in p.shapes(0)}
 check(sh["ctrTitle"]["empty"], "title starts empty")
-p.set_text(0, sh["ctrTitle"]["id"], "Hello Deliver")
-check(p.paragraphs(0, sh["ctrTitle"]["id"]) == ["Hello Deliver"], "set title text")
+p.set_text(0, sh["ctrTitle"]["id"], "Hello Slides")
+check(p.paragraphs(0, sh["ctrTitle"]["id"]) == ["Hello Slides"], "set title text")
 p.undo()
 check(p.paragraphs(0, sh["ctrTitle"]["id"]) == [""], "undo title text")
 p.redo()
-check(p.paragraphs(0, sh["ctrTitle"]["id"]) == ["Hello Deliver"], "redo title text")
+check(p.paragraphs(0, sh["ctrTitle"]["id"]) == ["Hello Slides"], "redo title text")
 
 # typing, splitting, deleting
 tid = sh["ctrTitle"]["id"]
 pos = p.insert_text(0, tid, 0, 5, ",")
-check(pos == (0, 6) and p.paragraphs(0, tid) == ["Hello, Deliver"], "insert in run")
+check(pos == (0, 6) and p.paragraphs(0, tid) == ["Hello, Slides"], "insert in run")
 pos = p.insert_text(0, tid, 0, 6, "\nnew")
-check(p.paragraphs(0, tid) == ["Hello,", "new Deliver"] and pos == (1, 3), "split paragraph")
+check(p.paragraphs(0, tid) == ["Hello,", "new Slides"] and pos == (1, 3), "split paragraph")
 p.delete_text(0, tid, (0, 6), (1, 0))
-check(p.paragraphs(0, tid) == ["Hello,new Deliver"], "join paragraphs")
+check(p.paragraphs(0, tid) == ["Hello,new Slides"], "join paragraphs")
 p.delete_text(0, tid, (0, 0), (0, 6))
-check(p.paragraphs(0, tid) == ["new Deliver"], "delete range")
+check(p.paragraphs(0, tid) == ["new Slides"], "delete range")
 p.insert_text(0, tid, 0, 3, "\x0b")
-check(p.paragraphs(0, tid) == ["new\n Deliver"], "line break")
+check(p.paragraphs(0, tid) == ["new\n Slides"], "line break")
 
 # formatting
 p.format_runs(0, tid, (0, 0), (0, 3), "b", "1")

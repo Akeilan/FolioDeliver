@@ -3,7 +3,7 @@ import os
 import sys
 import tempfile
 
-import deliver_core as d
+import slides_core as d
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BLANK = os.path.join(HERE, "..", "share", "templates", "Blank.pptx")
@@ -55,11 +55,11 @@ p.redo()
 check(p.table_size(1, t) == (4, 4), "undo/redo in tables")
 
 # header and footer
-p.set_header_footer([0, 1, 2], "", True, "Folio test", True)
+p.set_header_footer([0, 1, 2], "", True, "Footer test", True)
 hf0 = p.header_footer(0)
 hf1 = p.header_footer(1)
 check(hf0 == (False, "", False, False, ""), "not on the title slide: %s" % (hf0,))
-check(hf1[0] and hf1[1] == "" and hf1[2] and hf1[3] and hf1[4] == "Folio test", "date, number and footer: %s" % (hf1,))
+check(hf1[0] and hf1[1] == "" and hf1[2] and hf1[3] and hf1[4] == "Footer test", "date, number and footer: %s" % (hf1,))
 phs = [s["ph"] for s in p.shapes(1)]
 check("sldNum" in phs and "ftr" in phs and "dt" in phs, "footer placeholders on the slide")
 p.set_header_footer([1], "1/2/2027", False, None, False)
@@ -96,7 +96,7 @@ check(tr[0] == "fade" and not tr[3], "fade, no click: %s" % (tr,))
 # theme
 cols, major, minor = p.theme_info()
 check(dict(cols)["accent1"] == 0x4472C4 and minor == "Calibri", "Office theme")
-p.set_theme("Folio Orange", [0, 0xFFFFFF, 0x333333, 0xEEEEEE, 0xFF8200, 0x58595B, 0xA7A9AC, 0xFFB81C, 0x006C93, 0x4E2A84,
+p.set_theme("Orange", [0, 0xFFFFFF, 0x333333, 0xEEEEEE, 0xFF8200, 0x58595B, 0xA7A9AC, 0xFFB81C, 0x006C93, 0x4E2A84,
                             0x0563C1, 0x954F72], "Liberation Serif", "Liberation Sans")
 cols, major, minor = p.theme_info()
 check(dict(cols)["accent1"] == 0xFF8200 and major == "Liberation Serif", "theme colours and fonts changed")

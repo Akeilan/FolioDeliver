@@ -8,6 +8,6 @@ rc=0
 for combo in dark: dark:light colour:; do
   t=${combo%%:*}; f=${combo#*:}
   echo "-- theme $t ${f:+(app $f)}"
-  GTK_THEME=$(python3 "$HERE/themecheck.py" $t) FOLIO_THEME=$f sh "$HERE/$RUN" $S || rc=1
+  GTK_THEME=$(python3 "$HERE/themecheck.py" $t) BPSS_THEME=$f sh "$HERE/$RUN" $S || rc=1
 done
 exit $rc

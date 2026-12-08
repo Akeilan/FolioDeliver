@@ -1,4 +1,4 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT): charts and SmartArt.
+# Run inside Presentations (BPSS_TEST_SCRIPT): charts and SmartArt.
 import os
 import sys
 import tempfile
@@ -117,7 +117,7 @@ try:
     sheet = sheets[0]
     sheet.edited(None, "1", "9.5", 1)
     pump(0.2)
-    import folio_deliver.charts_model as CM
+    import bpss_slides.charts_model as CM
     check(abs(CM.get_data(CM.selected(win))["values"][0][0] - 9.5) < 1e-6, "typing in the data sheet changes the chart")
     shot("60_chart")
     sheet.destroy()
@@ -130,7 +130,7 @@ try:
     win.run("chart:switch")
     dd = CM.get_data(CM.selected(win))
     check(len(dd["rows"]) == 3 and len(dd["cols"]) == 4, "Switch Row/Column")
-    import folio_deliver.charts_classic as CC
+    import bpss_slides.charts_classic as CC
     CC.type_dialog = lambda *a, **k: 5
     win.run("chart:type")
     check(CM.type_index(CM.selected(win)) == 5, "Change Chart Type: pie")
@@ -144,7 +144,7 @@ try:
     win.run("new-slide")
     pump(0.2)
     c._surface()
-    import folio_deliver.smartart_ui as SU
+    import bpss_slides.smartart_ui as SU
     sid = win.run("insert-smartart:3")
     pump(0.3)
     c._surface()
@@ -161,8 +161,8 @@ try:
     pane.destroy()
     c.select([sid])
     win.selection_changed()
-    check(win.ribbon.tab_by_name("SmartArt Design").button.get_visible(), "SmartArt Design tab shows")
-    for k in range(len(__import__("folio_deliver.smartart", fromlist=["x"]).LAYOUTS)):
+    check(win.ribbon.tab_by_name("Diagram Design").button.get_visible(), "SmartArt Design tab shows")
+    for k in range(len(__import__("bpss_slides.smartart", fromlist=["x"]).LAYOUTS)):
         win.run("smartart:layout:%d" % k)
         w_, h_, st_, data_, _sh = d.render(2, 0.3, False)
     check(win.smartart_model(sid)["layout"] == 9, "every layout draws")
@@ -194,7 +194,7 @@ try:
     check(any(n.startswith("ppt/diagrams/data") for n in names) and any(n.startswith("ppt/diagrams/drawing") for n in names)
           and any(n.startswith("ppt/charts/chart") for n in names) and any(n.startswith("ppt/embeddings/") for n in names),
           "chart and SmartArt parts saved")
-    from folio_deliver.core import Presentation
+    from bpss_slides.core import Presentation
     q = Presentation.open(path)
     check(q.chart_part(1, ref.sid) is not None and q.diagram_parts(2, sid) is not None, "reopen keeps the chart and SmartArt")
     print("saved", path)

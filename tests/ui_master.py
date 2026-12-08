@@ -1,4 +1,4 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT): Slide Master, Notes Master and Handout Master views.
+# Run inside Presentations (BPSS_TEST_SCRIPT): Slide Master, Notes Master and Handout Master views.
 import os
 import sys
 import tempfile
@@ -221,7 +221,7 @@ try:
     win.run("undo")
     path = os.path.join(tempfile.mkdtemp(), "master.pptx")
     check(win.save_to(path), "save")
-    from folio_deliver.core import Presentation
+    from bpss_slides.core import Presentation
     q = Presentation.open(path)
     check("Photo Page" in [n for _m, ls in q.layouts() for _p, n in ls], "reopen keeps the new layout")
     check(any("handoutMaster" in x[1] for x in q.design_parts()), "and the handout master")

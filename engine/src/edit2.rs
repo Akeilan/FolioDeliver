@@ -4,8 +4,8 @@
 use crate::edit::{fragment, next_shape_id};
 use crate::model::{emu, path, Deck, EMU_PT};
 use crate::scene;
-use folio_core::package::Package;
-use folio_core::xml::{NodeId, XmlDoc};
+use bpss_core::package::Package;
+use bpss_core::xml::{NodeId, XmlDoc};
 
 const P14: &str = "http://schemas.microsoft.com/office/powerpoint/2010/main";
 const SECTION_EXT: &str = "{521415D9-36F7-43E2-AB2F-B90AF26B5E84}";
@@ -15,12 +15,12 @@ fn emu_s(pt: f64) -> String {
 }
 
 fn esc(s: &str) -> String {
-    folio_core::xml::attr_escaped(s)
+    bpss_core::xml::attr_escaped(s)
 }
 
 fn esc_text(s: &str) -> String {
     let mut o = String::new();
-    folio_core::xml::escape_text(s, &mut o);
+    bpss_core::xml::escape_text(s, &mut o);
     o
 }
 

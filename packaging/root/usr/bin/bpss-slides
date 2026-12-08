@@ -1,0 +1,6 @@
+#!/bin/sh
+# Presentations launcher (also installed as bpss-slides, its name before 0.9.0)
+export BPSS_SLIDES_SHARE=/usr/share/bpss-slides
+PYTHONPATH=/usr/lib/bpss-slides${PYTHONPATH:+:$PYTHONPATH}
+export PYTHONPATH
+exec "${BPSS_PYTHON:-/usr/bin/python3}" -m bpss_slides "$@"

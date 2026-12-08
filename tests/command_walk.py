@@ -1,4 +1,4 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT): every command on the ribbon and in its menus,
+# Run inside Presentations (BPSS_TEST_SCRIPT): every command on the ribbon and in its menus,
 # with text being edited, with an object selected and with nothing selected; every dialog is
 # answered OK, then Cancel. Nothing may raise. Writes the list of commands still unavailable.
 import glob
@@ -48,7 +48,7 @@ SKIP = {"close", "new", "open", "help", "switch-windows", "show-start", "show-cu
 
 def commands():
     out = []
-    from folio_deliver.ribbon_defs import Cmd
+    from bpss_slides.ribbon_defs import Cmd
 
     def walk_menu(items):
         for it in items:
@@ -135,7 +135,7 @@ n = 0
 while d.undo() is not None and n < 400:
     n += 1
 missing = sorted(set(c.split(":", 1)[1] if c.startswith("not-available:") else c for c in win.missing_log))
-out = os.environ.get("WALK_OUT", "/tmp/deliver-command-walk.tsv")
+out = os.environ.get("WALK_OUT", "/tmp/slides-command-walk.tsv")
 with open(out, "w") as f:
     for c in cmds:
         status = "NOT_YET" if c.startswith("not-available:") else "OUT" if c.startswith("out-of-scope:") else "OK"

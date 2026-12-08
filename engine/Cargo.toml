@@ -1,12 +1,12 @@
 [package]
-name = "deliver_core"
+name = "slides_core"
 version = "0.1.0"
 edition = "2021"
-description = "Folio Show presentation engine: .pptx model, slide and text layout, rendering and editing"
+description = "Presentations presentation engine: .pptx model, slide and text layout, rendering and editing"
 license = "MIT"
 
 [lib]
-name = "deliver_core"
+name = "slides_core"
 crate-type = ["cdylib", "rlib"]
 
 [features]
@@ -14,7 +14,7 @@ default = []
 python = ["dep:pyo3"]
 
 [dependencies]
-folio_core = { path = "../vendor/folio_core" }
+bpss_core = { path = "../vendor/bpss_core" }
 cairo-rs = { version = "0.20", features = ["freetype", "png", "pdf", "v1_16"] }
 freetype-rs = "0.37"
 unicode-linebreak = "0.1"

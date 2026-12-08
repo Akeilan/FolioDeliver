@@ -1,8 +1,8 @@
 //! The presentation package: slides in order, their layouts, masters and themes,
 //! and undo by part snapshots.
 
-use folio_core::package::Package;
-use folio_core::xml::{NodeId, XmlDoc};
+use bpss_core::package::Package;
+use bpss_core::xml::{NodeId, XmlDoc};
 
 pub const EMU_PT: f64 = 12700.0;
 pub const NS_A: &str = "http://schemas.openxmlformats.org/drawingml/2006/main";

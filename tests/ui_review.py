@@ -1,4 +1,4 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT): links, crop, comments, Outline view and Notes Page view.
+# Run inside Presentations (BPSS_TEST_SCRIPT): links, crop, comments, Outline view and Notes Page view.
 import os
 import sys
 import tempfile
@@ -118,11 +118,11 @@ try:
     check(win.current_link() == "https://example.org/report", "the caret in a link finds it")
     win.apply_link("slide:2")
     check(d.link_at(1, body["id"], 0, 10) == "slide:2" and d.link_at(1, body["id"], 0, 2) is None, "edit the link in place")
-    import folio_deliver.review_ui as R
-    R.link_dialog = lambda *a, **k: ("https://folio.example/", None)
+    import bpss_slides.review_ui as R
+    R.link_dialog = lambda *a, **k: ("https://example.org/", None)
     c.edit.anchor, c.edit.caret = (0, 0), (0, 4)
     win.run("insert-link")
-    check(d.link_at(1, body["id"], 0, 1) == "https://folio.example/", "Insert Link (Ctrl+K) through the dialog")
+    check(d.link_at(1, body["id"], 0, 1) == "https://example.org/", "Insert Link (Ctrl+K) through the dialog")
     c.leave_text()
     # a click action on a shape
     sid = d.add_shape(1, "rect", 600, 300, 100, 60)
@@ -243,7 +243,7 @@ try:
     win.run("view-normal")
     pump(0.3)
     check(d.slide_count() == 4, "a new title line makes a slide")
-    from folio_deliver.review_ui import slide_title, OutlineView
+    from bpss_slides.review_ui import slide_title, OutlineView
     check(slide_title(d, 0) == "Quarterly review", "the title typed in the outline: %r" % slide_title(d, 0))
     t, bd = OutlineView.parts_of(d, 3)
     check(t and t[1] == ["New slide from the outline"] and bd and bd[1] == ["First point", "Detail"],
@@ -277,7 +277,7 @@ try:
     check(d.notes(1) == "Mention the Q3 numbers. And the forecast.", "notes typed on the page are kept")
 
     # reuse slides
-    here = os.path.dirname(os.path.abspath(os.environ["FOLIO_TEST_SCRIPT"]))
+    here = os.path.dirname(os.path.abspath(os.environ["BPSS_TEST_SCRIPT"]))
     sample = os.path.join(here, "data", "sample.pptx")
     n0 = d.slide_count()
     win.go_slide(0)
@@ -303,7 +303,7 @@ try:
     check(abs(s["w"] - 15) < 0.5 and abs(s["h"] - 30) < 0.5, "Reset Picture & Size: 96 dpi size")
     # Set Up Show
     R.setup_show_dialog = lambda w: ("presented", True, True, 2, 3, True, "0000FF")
-    import folio_deliver.review_ui as RR
+    import bpss_slides.review_ui as RR
     RR.setup_show_dialog = R.setup_show_dialog
     win.run("setup-show")
     check(d.show_settings()[:5] == ("presented", True, True, 2, 3), "Set Up Show saved")
@@ -340,9 +340,9 @@ try:
 
     path = os.path.join(tempfile.mkdtemp(), "review.pptx")
     check(win.save_to(path), "save")
-    from folio_deliver.core import Presentation
+    from bpss_slides.core import Presentation
     q = Presentation.open(path)
-    check(q.link_at(1, body["id"], 0, 1) == "https://folio.example/" and len(q.comments(1)) == 1, "reopen keeps links and comments")
+    check(q.link_at(1, body["id"], 0, 1) == "https://example.org/" and len(q.comments(1)) == 1, "reopen keeps links and comments")
     print("saved", path)
 except Exception:
     traceback.print_exc()

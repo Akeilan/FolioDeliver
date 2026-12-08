@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Folio Show
-Comment=Folio Deliver is now Folio Show
-Exec=folio-show %F
-Icon=folio-show
-Terminal=false
-NoDisplay=true
-StartupWMClass=org.folio.Show

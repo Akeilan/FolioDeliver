@@ -1,0 +1,26 @@
+Presentations (bpss-slides), part of the Basic Productivity Software Suite
+Copyright (c) 2026 BPSS contributors. MIT License; see LICENSE.
+
+Third-party material shipped in the package
+-------------------------------------------
+- Ribbon icons drawn from the Colibre icon theme of LibreOffice, recoloured when loaded.
+  Mozilla Public License 2.0; the artwork is also available under CC BY-SA 4.0.
+  /usr/share/bpss-slides/iconset/
+
+Rust crates compiled into the presentation engine (slides_core.so)
+------------------------------------------------------------------
+About 150 crates from crates.io, each under one or more of: MIT, Apache-2.0 (some with the
+LLVM exception), BSD-2-Clause, BSD-3-Clause, Zlib, Unlicense, Unicode-3.0, 0BSD. Among them:
+pyo3 (MIT or Apache-2.0), cairo-rs and glib (MIT), freetype-rs (MIT), rustybuzz (MIT),
+fontdb (MIT), image (MIT or Apache-2.0), zip (MIT), quick-xml (MIT), geo (MIT or Apache-2.0).
+`cargo deny --all-features check licenses` in engine/ checks them against deny.toml.
+
+Used at run time, installed by the system (not shipped)
+-------------------------------------------------------
+- Python 3, GTK 3, librsvg, fontconfig, FreeType, cairo, Pango (system libraries).
+- PyGObject (LGPL-2.1+), pycairo (LGPL-2.1 / MPL-1.1), pyenchant (LGPL-2.1+),
+  python3-cryptography (Apache-2.0 or BSD-3-Clause), Shapely (BSD-3-Clause).
+- Liberation, Carlito and Caladea fonts (SIL OFL 1.1), metric-compatible stand-ins for the
+  common office fonts.
+- Optional: FFmpeg or the Video Editor for video export; GStreamer for playing media;
+  LibreOffice Impress, used only to convert old .ppt files.

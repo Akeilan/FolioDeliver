@@ -5,7 +5,7 @@ import sys
 import tempfile
 import zipfile
 
-import deliver_core as d
+import slides_core as d
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BLANK = os.path.join(HERE, "..", "share", "templates", "Blank.pptx")
@@ -27,7 +27,7 @@ n = p.slide_count()
 check(n >= 3, "three slides")
 
 # ---------------------------------------------------------------- transitions (P3-01)
-from folio_deliver.more_ui import TRANSITIONS  # noqa: E402
+from bpss_slides.more_ui import TRANSITIONS  # noqa: E402
 
 wrong = []
 for kind, _label, opts in TRANSITIONS:
@@ -132,9 +132,9 @@ check("docProps/custom.xml" in z.namelist() and b"custom-properties" in z.read("
 check(("_MarkAsFinal", "true") in P.open(out2).custom_props(), "read back after reopening")
 
 # ---------------------------------------------------------------- embedded fonts
-r.set_embedded_fonts([("Folio Test", [("regular", b"EOTDATA1"), ("bold", b"EOTDATA2")])])
+r.set_embedded_fonts([("Embed Test", [("regular", b"EOTDATA1"), ("bold", b"EOTDATA2")])])
 ef = r.embedded_fonts()
-check([(f, s) for f, s, _p in ef] == [("Folio Test", "regular"), ("Folio Test", "bold")], "fonts embedded")
+check([(f, s) for f, s, _p in ef] == [("Embed Test", "regular"), ("Embed Test", "bold")], "fonts embedded")
 r.save(out2)
 z = zipfile.ZipFile(out2)
 check(z.read(ef[0][2]) == b"EOTDATA1" and b"embeddedFontLst" in z.read("ppt/presentation.xml"), "font parts saved")
@@ -159,7 +159,7 @@ check(r2.readonly_recommended(), "one undo step")
 mp = r.media_parts()
 check(isinstance(mp, list), "media parts listed")
 # ---------------------------------------------------------------- P4-02 package into a folder
-from folio_deliver import packfolder  # noqa: E402
+from bpss_slides import packfolder  # noqa: E402
 
 pk = P.open(BLANK)
 sid = pk.add_shape(0, "rect", 100.0, 100.0, 200.0, 80.0)

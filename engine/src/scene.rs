@@ -3,7 +3,7 @@
 
 use crate::color::{Rgba, Scheme};
 use crate::model::{emu, path, Deck, EMU_PT};
-use folio_core::xml::{NodeId, XmlDoc};
+use bpss_core::xml::{NodeId, XmlDoc};
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Spc {

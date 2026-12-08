@@ -1,4 +1,4 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT): Backlog 3 — Morph and the transition gallery,
+# Run inside Presentations (BPSS_TEST_SCRIPT): Backlog 3 — Morph and the transition gallery,
 # Merge Shapes, the Eyedropper, actions, Zoom, Protect Presentation, Compare, Compress Media,
 # embedded fonts, 3-D models and Cameo.
 import os
@@ -14,7 +14,7 @@ from gi.repository import Gdk, GLib, Gtk
 FAILS = []
 OUT = os.environ.get("UI_OUT", "/tmp/ui_out")
 os.makedirs(OUT, exist_ok=True)
-TMP = tempfile.mkdtemp(prefix="deliver-b3-")
+TMP = tempfile.mkdtemp(prefix="slides-b3-")
 
 
 def pump(t=0.15):
@@ -60,8 +60,8 @@ win.dialogs.ask_password = lambda title, label: pw_answers.pop(0) if pw_answers 
 try:
     pump(0.5)
     d = win.deck
-    from folio_deliver import more_ui, show, b3_ui, crypt, eot, model3d
-    from folio_deliver.core import Presentation
+    from bpss_slides import more_ui, show, b3_ui, crypt, eot, model3d
+    from bpss_slides.core import Presentation
     # ------------------------------------------------------------ P3-01
     kinds = [k for k, _l, _o in more_ui.TRANSITIONS]
     check(len(kinds) >= 48 and "morph" in kinds and "curtains" in kinds and "flythrough" in kinds,
@@ -79,7 +79,7 @@ try:
     win.go_slide(2)
     win.run("transition:morph")
     check(d.transition(2)[0] == "morph", "Morph set on a slide")
-    from folio_deliver.morph import Morph, match
+    from bpss_slides.morph import Morph, match
     pairs, gone, new = match(d, 1, 2)
     check(any(a["geom"] == "ellipse" and b["geom"] == "ellipse" for a, b in pairs), "Morph matches the circle on both slides")
     mo = Morph(d, 1, 2, 480, 270)
@@ -237,7 +237,7 @@ try:
     tb = o.add_textbox(1, 50, 50, 300, 50, "Changed in the other version")
     o.new_slide(2, "")
     o.save(other)
-    from folio_deliver.compare import compare, accept
+    from bpss_slides.compare import compare, accept
     ch = compare(d, other)
     kinds_ = sorted(c["kind"] for c in ch)
     check("changed" in kinds_ and "inserted" in kinds_, "Compare finds the changed and the new slide %s" % kinds_)
@@ -359,13 +359,13 @@ try:
     # ------------------------------------------------------------ K3-08 Cork diagrams
     import shutil as _sh
     from gi.repository import GdkPixbuf
-    from folio_deliver import corkembed
-    here = os.path.dirname(os.path.abspath(os.environ["FOLIO_TEST_SCRIPT"]))
+    from bpss_slides import corkembed
+    here = os.path.dirname(os.path.abspath(os.environ["BPSS_TEST_SCRIPT"]))
     diag = open(os.path.join(here, "data", "diagram.png"), "rb").read()
     check(corkembed.is_diagram(diag) and not corkembed.is_diagram(diag[:-40] + diag[-12:]), "a Cork diagram picture is recognised")
     cfg = os.path.join(TMP, "corkcfg")
     os.makedirs(cfg, exist_ok=True)
-    os.environ["FOLIO_CONFIG_DIR"] = cfg
+    os.environ["BPSS_CONFIG_DIR"] = cfg
     with open(os.path.join(cfg, "clipboard.png"), "wb") as fh:
         fh.write(diag)
     pbl = GdkPixbuf.PixbufLoader.new_with_type("png")
@@ -401,7 +401,7 @@ try:
     fake = os.path.join(TMP, "fake-cork")
     _sh.copy(os.path.join(here, "data", "fake_cork.py"), fake)
     os.chmod(fake, 0o755)
-    os.environ["FOLIO_CORK"] = fake
+    os.environ["BPSS_CORK"] = fake
     if dsid is not None:
         box0 = {s["id"]: s for s in d.shapes(win.current)}[dsid]
         x, y = win.canvas.to_px(box0["x"] + box0["w"] / 2, box0["y"] + box0["h"] / 2)
@@ -421,7 +421,7 @@ try:
         z = zipfile.ZipFile(out)
         check(any(corkembed.is_diagram(z.read(n)) for n in z.namelist() if n.startswith("ppt/media/")),
               "the saved presentation carries the diagram")
-    del os.environ["FOLIO_CORK"]
+    del os.environ["BPSS_CORK"]
     oldpath = os.environ.get("PATH", "/usr/bin:/bin")
     os.environ["PATH"] = "/nonexistent"
     msgs = []
@@ -435,7 +435,7 @@ try:
           "without Cork, double-click says so")
     # Record Sound never freezes the app, with or without a working microphone
     import time as _t
-    from folio_deliver.media_ui import Recorder
+    from bpss_slides.media_ui import Recorder
     rec = Recorder("/tmp/ui_b3_rec.wav")
     t0 = _t.time()
     rec.start()

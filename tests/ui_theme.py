@@ -1,11 +1,11 @@
-# X2-01: run inside Folio Show (FOLIO_TEST_SCRIPT) started under GTK_THEME=Adwaita:dark or
-# FolioTestColour; every ribbon tab, the File view and the main dialogs keep their own colours.
+# X2-01: run inside Presentations (BPSS_TEST_SCRIPT) started under GTK_THEME=Adwaita:dark or
+# BpssTestColour; every ribbon tab, the File view and the main dialogs keep their own colours.
 import os
 import sys
 import time
 import traceback
 
-sys.path.insert(0, os.path.dirname(os.environ["FOLIO_TEST_SCRIPT"]))
+sys.path.insert(0, os.path.dirname(os.environ["BPSS_TEST_SCRIPT"]))
 import themecheck  # noqa: E402
 from gi.repository import Gtk  # noqa: E402
 
@@ -29,7 +29,7 @@ def look(w, where):
     for p in probs:
         print("FAIL " + p)
     if probs:
-        themecheck.save(w, os.path.join(OUT, "theme_%s%s_%s.png" % (themecheck.mode(), os.environ.get("FOLIO_THEME", ""), where.replace(" ", "_"))))
+        themecheck.save(w, os.path.join(OUT, "theme_%s%s_%s.png" % (themecheck.mode(), os.environ.get("BPSS_THEME", ""), where.replace(" ", "_"))))
     FAILS.extend(probs)
     print("ok   %s (%s)" % (where, themecheck.mode()) if not probs else "")
 
@@ -65,7 +65,7 @@ try:
     Gtk.PrintOperation.run = lambda *a: Gtk.PrintOperationResult.CANCEL
     Gtk.Menu.popup_at_pointer = lambda *a: None
     win.dialogs.message = lambda text, title=None: None
-    from folio_deliver.ribbon_defs import Cmd
+    from bpss_slides.ribbon_defs import Cmd
     cmds = []
 
     def walk_menu(items):

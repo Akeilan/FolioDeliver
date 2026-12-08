@@ -1,4 +1,4 @@
-# Run inside Folio Show (FOLIO_TEST_SCRIPT): Rehearse Timings, custom shows, video, Clipboard pane, Thesaurus, pasting between presentations.
+# Run inside Presentations (BPSS_TEST_SCRIPT): Rehearse Timings, custom shows, video, Clipboard pane, Thesaurus, pasting between presentations.
 import os
 import sys
 import tempfile
@@ -130,7 +130,7 @@ try:
     check(st is not None and st.order == [3, 1] and st.index == 3, "a custom show plays its slides in its order")
     st.end()
     pump(0.3)
-    import folio_deliver.show_ui as S
+    import bpss_slides.show_ui as S
     S.edit_show_dialog = lambda w, name, idx: ("Two", [0, 2])
     Gtk.Dialog.run = lambda self: Gtk.ResponseType.CLOSE
     pump(0.1)
@@ -150,7 +150,7 @@ try:
         out = GstPbutils.Discoverer.new(10 * Gst.SECOND).discover_uri(Gst.filename_to_uri(vid)).get_duration() / Gst.SECOND
         check(1.9 < out < 5.0, "about two seconds of video (%s): %.2f" % (os.path.basename(S.video_encoder()), out))
     else:
-        print("no video encoder (folio-reel or ffmpeg): video skipped")
+        print("no video encoder (bpss-video or ffmpeg): video skipped")
     # Clipboard pane and pasting a picture into another presentation
     import struct, zlib
 
@@ -224,7 +224,7 @@ try:
     shot("50_sections")
     path = os.path.join(tempfile.mkdtemp(), "show2.pptx")
     check(win.save_to(path), "save")
-    from folio_deliver.core import Presentation
+    from bpss_slides.core import Presentation
     q = Presentation.open(path)
     check(q.custom_shows() == [("Highlights", [3, 1])] and abs(q.transition(3)[4] - (0.5 if S.video_encoder() else 3.0)) < 0.5,
           "reopen keeps custom shows and timings")

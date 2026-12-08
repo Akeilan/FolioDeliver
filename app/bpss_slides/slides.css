@@ -1,0 +1,27 @@
+/* Presentations: the parts of the window the other apps don't have. */
+.bpss-slidepane { background: #f3f3f3; border-right: 1px solid #d6d6d6; }
+.bpss-canvas, .bpss-canvas viewport { background: #e6e6e6; }
+.bpss-notes, .bpss-notes text { background: #ffffff; color: #262626; font-size: 11pt; }
+.bpss-shapecell { min-width: 22px; min-height: 22px; padding: 1px; border-radius: 0; }
+.bpss-shapecell:hover { background: #fff1e3; }
+.bpss-layoutcell { padding: 3px; border-radius: 0; border: 1px solid transparent; }
+.bpss-layoutcell:hover { background: #fff1e3; border-color: #f0b27a; }
+.bpss-layoutcell label { color: #262626; font-size: 8.5pt; }
+.bpss-presenter { background: #262626; }
+.bpss-presenter label { color: #e8e8e8; }
+.bpss-presenter-bar { background: #1c1c1c; padding: 4px; }
+.bpss-presenter-timer { font-size: 18pt; font-weight: bold; color: #ffffff; }
+.bpss-presenter-notes, .bpss-presenter-notes text { background: #262626; color: #f2f2f2; }
+.bpss-presenter button { background: #3a3a3a; color: #f2f2f2; border-color: #555555; background-image: none; }
+.bpss-presenter button:hover { background: #4a4a4a; }
+.bpss-presenter button label { color: #f2f2f2; }
+.bpss-notes-hint { color: #7a7a7a; font-size: 11pt; }
+.bpss-notes text { caret-color: #1a1a1a; }
+.bpss-status scale slider { background: #ffffff; border: 1px solid #8a8a8a; min-width: 12px; min-height: 12px; }
+.bpss-status scale trough { background: #c8c8c8; min-height: 3px; }
+.bpss-notes-page { background: #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+.bpss-notes-page-text, .bpss-notes-page-text text { background: #ffffff; color: #1a1a1a; font-size: 12pt; caret-color: #1a1a1a; }
+.bpss-outline, .bpss-outline text { background: #ffffff; color: #1a1a1a; font-size: 12pt; caret-color: #1a1a1a; }
+.bpss-outline border { background: #f3f3f3; }
+.bpss-comment-badge { background: #A34F00; color: #ffffff; border-radius: 10px; padding: 1px 5px; font-size: 8pt; font-weight: bold; }
+.bpss-comment-entry, .bpss-comment-entry text { background: #ffffff; color: #1a1a1a; }

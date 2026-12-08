@@ -16,7 +16,7 @@ import zipfile
 
 from gi.repository import Gdk, GLib, Gtk
 
-from folio_deliver import dialogs, savefile
+from bpss_slides import dialogs, savefile
 
 FAILS = []
 XDO = bool(shutil.which("xdotool")) and os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY")
@@ -253,7 +253,7 @@ try:
     key(w, "Escape")
 
     # ---- S12-11 the same picture twice is stored once; saving shows it is busy
-    here = os.path.dirname(os.path.abspath(os.environ["FOLIO_TEST_SCRIPT"]))
+    here = os.path.dirname(os.path.abspath(os.environ["BPSS_TEST_SCRIPT"]))
     png = open(os.path.join(here, "data", "diagram.png"), "rb").read()
     w._insert_picture_bytes(png, "png", "Picture")
     w._insert_picture_bytes(png, "png", "Picture")
@@ -303,7 +303,7 @@ try:
         save_as(w, T + "/locked." + kind, kind)
         check(open(T + "/locked." + kind, "rb").read(4) == b"\xd0\xcf\x11\xe0", "S12-05: Save As .%s with a password is protected" % kind)
     w.password = None
-    from folio_deliver import crypt
+    from bpss_slides import crypt
     inner = crypt.decrypt(open(T + "/locked.ppsx", "rb").read(), "secret12")
     inner_ct = zipfile.ZipFile(io.BytesIO(inner)).read("[Content_Types].xml").decode()
     check([k for k, v in savefile.CT.items() if v in inner_ct] == ["ppsx"], "S12-05: and inside it is a show")
@@ -313,12 +313,12 @@ try:
         n = len(said)
         r = save_as(w, T + "/gone/folder/x." + kind, kind)
         check(r is False and len(said) == n + 1 and "isn't there" in said[-1], "S12-06: Save As .%s into a missing folder says why: %r" % (kind, said[n:]))
-    check(not [f for f in os.listdir(T) if f.endswith(".folio-tmp")], "S12-06: nothing half-written is left")
+    check(not [f for f in os.listdir(T) if f.endswith(".bpss-tmp")], "S12-06: nothing half-written is left")
 
     # ---- S12-07 a file another program saved after it was opened
     w.save_to(T + "/shared.pptx")
-    import deliver_core
-    other = deliver_core.Presentation.open(T + "/shared.pptx")
+    import slides_core
+    other = slides_core.Presentation.open(T + "/shared.pptx")
     lay = other.slide_layout(0)
     other.new_slide(0, lay)
     time.sleep(0.02)
@@ -327,11 +327,11 @@ try:
     n = len(asked)
     ANSWER["changed"] = "cancel"
     r = w.save_to(T + "/shared.pptx")
-    check(r is False and asked[n:] == [("changed", "shared.pptx")] and deliver_core.Presentation.open(T + "/shared.pptx").slide_count() == 2,
+    check(r is False and asked[n:] == [("changed", "shared.pptx")] and slides_core.Presentation.open(T + "/shared.pptx").slide_count() == 2,
           "S12-07: saving over someone else's changes asks first, and Cancel keeps theirs")
     ANSWER["changed"] = "overwrite"
     r = w.save_to(T + "/shared.pptx")
-    check(r and deliver_core.Presentation.open(T + "/shared.pptx").slide_count() == w.deck.slide_count(), "S12-07: Replace writes this one")
+    check(r and slides_core.Presentation.open(T + "/shared.pptx").slide_count() == w.deck.slide_count(), "S12-07: Replace writes this one")
     n = len(asked)
     w.save_to(T + "/shared.pptx")
     check(len(asked) == n, "S12-07: its own saves don't ask")
@@ -362,7 +362,7 @@ try:
     pump(0.3)
 
     # ---- S12-13 old formats with LibreOffice Writer but no Impress
-    from folio_deliver import window as W
+    from bpss_slides import window as W
     open(T + "/old.ppt", "wb").write(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\0" * 4000)
     n = len(said)
     before = set(os.listdir(tempfile.gettempdir()))
@@ -372,7 +372,7 @@ try:
         check(said[n:] and "libreoffice-impress" in said[-1], "S12-13: without Impress, opening a .ppt names the package: %r" % said[n:])
     else:
         check(said[n:] != [], "S12-13: a broken .ppt is refused with a message: %r" % said[n:])
-    left = [f for f in set(os.listdir(tempfile.gettempdir())) - before if f.startswith("folio-show-")]
+    left = [f for f in set(os.listdir(tempfile.gettempdir())) - before if f.startswith("bpss-slides-")]
     check(not left, "S12-13: no converter folder is left behind: %s" % left)
     ow.close()
     pump(0.3)
@@ -477,13 +477,13 @@ try:
     app.recovery.tick()
     time.sleep(0.05)
     app.recovery.tick()
-    from folio_deliver import recovery as R
+    from bpss_slides import recovery as R
     copies = [f for f in os.listdir(R.folder()) if f.endswith(".pptx")]
     check(len(copies) == 1 and oct(os.stat(R.folder()).st_mode & 0o777) == "0o700", "S12-01: a changed presentation is copied for AutoRecover, privately")
-    check(app.recovery.found() == [], "S12-01: a copy of a running Folio Show is not offered")
+    check(app.recovery.found() == [], "S12-01: a copy of a running Presentations is not offered")
     rw.save_to(T + "/saved_now.pptx")
     check([f for f in os.listdir(R.folder()) if f.endswith(".pptx")] == [], "S12-01: saving removes the copy")
-    # a Folio Show that crashes with unsaved work
+    # a Presentations that crashes with unsaved work
     child = os.path.join(T, "crash.py")
     with open(child, "w") as f:
         f.write("import os, time\n"
@@ -493,13 +493,13 @@ try:
                 "win.untitled = 'Quarterly Plan'\n"
                 "win.app.recovery.keep(win)\n"
                 "os.kill(os.getpid(), 9)\n")
-    env = dict(os.environ, FOLIO_TEST_SCRIPT=child, FOLIO_TEST_DELAY="600")
-    import folio_deliver
-    base = os.path.dirname(os.path.dirname(os.path.abspath(folio_deliver.__file__)))
-    subprocess.run([sys.executable, "-m", "folio_deliver"], env=dict(env, PYTHONPATH=base), cwd=base, timeout=90,
+    env = dict(os.environ, BPSS_TEST_SCRIPT=child, BPSS_TEST_DELAY="600")
+    import bpss_slides
+    base = os.path.dirname(os.path.dirname(os.path.abspath(bpss_slides.__file__)))
+    subprocess.run([sys.executable, "-m", "bpss_slides"], env=dict(env, PYTHONPATH=base), cwd=base, timeout=90,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     got = app.recovery.found()
-    check(len(got) == 1 and got[0][1].get("name") == "Quarterly Plan", "S12-01: what a crashed Folio Show was working on is found: %s" % [m.get("name") for _c, m in got])
+    check(len(got) == 1 and got[0][1].get("name") == "Quarterly Plan", "S12-01: what a crashed Presentations was working on is found: %s" % [m.get("name") for _c, m in got])
     ANSWER["recovered"] = "open"
     n = len(app.windows)
     fresh = app.new_window(None)

@@ -2,8 +2,8 @@
 
 use crate::edit::{cell_node, fragment, split_tid};
 use crate::model::{emu, path, Deck, RT};
-use folio_core::package::Package;
-use folio_core::xml::{NodeId, XmlDoc};
+use bpss_core::package::Package;
+use bpss_core::xml::{NodeId, XmlDoc};
 
 const CT_COMMENTS: &str = "application/vnd.openxmlformats-officedocument.presentationml.comments+xml";
 const CT_AUTHORS: &str = "application/vnd.openxmlformats-officedocument.presentationml.commentAuthors+xml";
@@ -23,7 +23,7 @@ fn rel_path(from: &str, to: &str) -> String {
 
 fn esc_text(s: &str) -> String {
     let mut o = String::new();
-    folio_core::xml::escape_text(s, &mut o);
+    bpss_core::xml::escape_text(s, &mut o);
     o
 }
 

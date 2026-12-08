@@ -2,8 +2,8 @@
 
 use crate::edit::{fragment, rel_path};
 use crate::model::{path, Deck, RT};
-use folio_core::package::Package;
-use folio_core::xml::XmlDoc;
+use bpss_core::package::Package;
+use bpss_core::xml::XmlDoc;
 use std::collections::HashMap;
 
 const CT: &str = "[Content_Types].xml";
@@ -414,7 +414,7 @@ impl Deck {
         let mut xml = String::from("<p:custShowLst>");
         for (n, (name, idx)) in shows.iter().enumerate() {
             let mut e = String::new();
-            folio_core::xml::escape_text(name, &mut e);
+            bpss_core::xml::escape_text(name, &mut e);
             xml.push_str(&format!(r#"<p:custShow name="{}" id="{n}"><p:sldLst>"#, e.replace('"', "&quot;")));
             for &k in idx {
                 if let Some(r) = rid_of(k) {

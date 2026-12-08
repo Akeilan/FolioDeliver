@@ -1,6 +1,6 @@
 """Engine and file tests for Backlog 12: characters XML can't hold, damaged slides put right, a
 repeated picture stored once, text boxes told apart, slides copied between presentations, and the
-file writer (kinds, macros, links, permissions, failures, plain messages). deliver_core on PYTHONPATH."""
+file writer (kinds, macros, links, permissions, failures, plain messages). slides_core on PYTHONPATH."""
 import os
 import stat
 import sys
@@ -10,8 +10,8 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "app"))
-import deliver_core as d  # noqa: E402
-from folio_deliver import savefile  # noqa: E402
+import slides_core as d  # noqa: E402
+from bpss_slides import savefile  # noqa: E402
 
 BLANK = os.path.join(HERE, "..", "share", "templates", "Blank.pptx")
 T = tempfile.mkdtemp(prefix="show-b12-")
@@ -183,7 +183,7 @@ try:
     check(False, "S12-06: a missing folder fails")
 except OSError as e:
     check(savefile.plain_error(e) == "The folder isn't there any more.", "S12-06: a missing folder is said plainly: %s" % savefile.plain_error(e))
-check(not [n for n in os.listdir(T) if n.endswith(".folio-tmp")], "S12-06: no half-written file is left behind")
+check(not [n for n in os.listdir(T) if n.endswith(".bpss-tmp")], "S12-06: no half-written file is left behind")
 a = savefile.stamp(f)
 import time  # noqa: E402
 time.sleep(0.02)
