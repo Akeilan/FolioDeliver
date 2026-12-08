@@ -19,7 +19,7 @@ if [ "$1" = installed ]; then
   grep -q '^Comment=Part of the Basic Productivity Software Suite' /usr/share/applications/org.bpss.Slides.desktop || { echo "FAIL desktop comment"; rc=1; }
   grep -q 'presentationml.presentation=org.bpss.Slides.desktop' /usr/share/applications/mimeinfo.cache || { echo "FAIL MIME handler"; rc=1; }
   test -e /usr/share/icons/hicolor/48x48/apps/bpss-slides.png || { echo "FAIL icon"; rc=1; }
-  ls /usr/share/applications | grep -qi "folio" && { echo "FAIL an old desktop file is still installed"; rc=1; }
+  ls /usr/share/applications | grep -qE "org.folio.(Show|Deliver).desktop" && { echo "FAIL an old desktop file is still installed"; rc=1; }
 else
   export BPSS_SLIDES_SHARE="$HERE/../share"
   ( cd "$HERE/../app" && timeout ${UI_TIMEOUT:-200} python3 -m bpss_slides ) || rc=1

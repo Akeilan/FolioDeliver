@@ -149,7 +149,7 @@ ink-color:00FFFF	OK
 ink:eraser	OK
 ink-to-shape	OK
 ink-replay	OK
-theme:Office Theme	OK
+theme:Basic	OK
 theme:Volunteer	OK
 theme:Harbor	OK
 theme:Forest	OK
@@ -157,8 +157,8 @@ theme:Plum	OK
 theme:Slate	OK
 theme:Ember	OK
 theme:Grayscale	OK
-theme-colors:Office	OK
-theme-colors:Office 2007 - 2010	OK
+theme-colors:Standard	OK
+theme-colors:Classic	OK
 theme-colors:Grayscale	OK
 theme-colors:Volunteer	OK
 theme-colors:Harbor	OK
@@ -166,8 +166,8 @@ theme-colors:Forest	OK
 theme-colors:Plum	OK
 theme-colors:Slate	OK
 theme-colors:Ember	OK
-theme-fonts:Office	OK
-theme-fonts:Office 2007 - 2010	OK
+theme-fonts:Standard	OK
+theme-fonts:Classic	OK
 theme-fonts:Arial	OK
 theme-fonts:Times New Roman	OK
 theme-fonts:Georgia / Calibri	OK
